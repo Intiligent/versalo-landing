@@ -1,0 +1,525 @@
+---
+const title = 'Versalo — Sell in 30 languages by Friday';
+const description =
+  'Versalo translates your whole Shopify store into 30 languages in one click: products, checkout and SEO tags. Starter plan from $19/month, 14-day free trial.';
+const canonical = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/`, Astro.site).href;
+const ogImage = new URL('og.png', canonical).href;
+const favicon = new URL('favicon.svg', canonical).pathname;
+
+const benefits = [
+  {
+    title: 'One click, the whole store',
+    text: 'Products, collections, menus, checkout and emails are translated together. No CSV exports, no copy-pasting, no theme edits.',
+  },
+  {
+    title: 'Found by local shoppers',
+    text: 'Every language gets its own URLs, hreflang tags and translated meta titles, so Google can rank you in Berlin, Madrid and Tokyo.',
+  },
+  {
+    title: 'Always in sync',
+    text: 'Add a product or change a price and the translations update on their own. Edit any phrase by hand whenever the wording matters.',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <meta name="theme-color" content="#0f2a22" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Versalo" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Versalo: sell in 30 languages by Friday" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+    </script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <p class="brand">Versalo</p>
+        <h1>Sell in 30 languages by Friday</h1>
+        <p class="lead">
+          Versalo translates your entire Shopify store in one click, so shoppers abroad can read, trust and buy
+          — without a developer or a translation agency.
+        </p>
+        <a class="button" href="#signup">Start free trial</a>
+        <p class="note">14-day free trial · No credit card · Cancel anytime</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap section" aria-labelledby="benefits-title">
+        <h2 id="benefits-title">Why store owners pick Versalo</h2>
+        <ul class="benefits">
+          {
+            benefits.map((benefit, index) => (
+              <li class="benefit">
+                <span class="benefit__num" aria-hidden="true">
+                  {index + 1}
+                </span>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="band">
+        <div class="wrap section offer">
+          <div class="plan" aria-labelledby="plan-title">
+            <h2 id="plan-title">Starter</h2>
+            <p class="price"><strong>$19</strong><span>/month</span></p>
+            <ul class="plan__list">
+              <li>All 30 languages</li>
+              <li>Up to 2,000 products</li>
+              <li>SEO-ready URLs and hreflang tags</li>
+              <li>Manual edits for any phrase</li>
+            </ul>
+          </div>
+
+          <div class="signup" id="signup">
+            <h2>Start your free trial</h2>
+            <p class="signup__hint">Tell us where to send your setup link. It takes a minute.</p>
+
+            <form id="signup-form" novalidate>
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" />
+                <p class="error" id="name-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  aria-describedby="email-error"
+                />
+                <p class="error" id="email-error" role="alert"></p>
+              </div>
+              <button class="button button--full" type="submit">Start free trial</button>
+            </form>
+
+            <p class="success" id="signup-success" role="status" tabindex="-1" hidden>
+              You're in! Check your inbox for the setup link.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <p>Versalo is a fictional product. This page is a work sample.</p>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var form = document.getElementById('signup-form');
+        var success = document.getElementById('signup-success');
+        var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        var rules = {
+          name: function (value) {
+            return value === '' ? 'Please enter your name.' : '';
+          },
+          email: function (value) {
+            if (value === '') return 'Please enter your email.';
+            return EMAIL.test(value) ? '' : 'Please enter a valid email, like you@store.com.';
+          },
+        };
+
+        function check(field) {
+          var input = form.elements[field];
+          var message = rules[field](input.value.trim());
+          document.getElementById(field + '-error').textContent = message;
+          input.setAttribute('aria-invalid', message ? 'true' : 'false');
+          return message === '';
+        }
+
+        // An error disappears as soon as the field is corrected.
+        Object.keys(rules).forEach(function (field) {
+          form.elements[field].addEventListener('input', function () {
+            if (this.getAttribute('aria-invalid') === 'true') check(field);
+          });
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          var nameOk = check('name');
+          var emailOk = check('email');
+          if (!nameOk || !emailOk) {
+            form.elements[nameOk ? 'email' : 'name'].focus();
+            return;
+          }
+
+          window.dataLayer.push({event: "generate_lead", plan: "starter"});
+
+          form.hidden = true;
+          success.hidden = false;
+          success.focus();
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --ink: #10231c;
+    --muted: #4a5d55;
+    --bg: #fbfaf6;
+    --card: #ffffff;
+    --line: #dfe5df;
+    --deep: #0f2a22;
+    --accent: #0b6e4f;
+    --accent-dark: #095a41;
+    --mint: #7be0b6;
+    --error: #b3261e;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font:
+      17px/1.6 system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  ul {
+    margin: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--deep);
+    color: #fff;
+    padding: 28px 0 64px;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+    color: var(--mint);
+    margin-bottom: 48px;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 8vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+  }
+
+  .lead {
+    margin-top: 20px;
+    max-width: 56ch;
+    font-size: 1.12rem;
+    color: #d6e6df;
+  }
+
+  .note {
+    margin-top: 14px;
+    font-size: 0.9rem;
+    color: #b9cec5;
+  }
+
+  .button {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 14px 26px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--mint);
+    color: var(--deep);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button:hover {
+    background: #9aeccb;
+  }
+
+  .button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #f4c95d;
+    outline-offset: 2px;
+  }
+
+  .button--full {
+    width: 100%;
+    margin-top: 8px;
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .button--full:hover {
+    background: var(--accent-dark);
+  }
+
+  /* Benefits */
+  h2 {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .benefits {
+    display: grid;
+    gap: 16px;
+    margin-top: 28px;
+  }
+
+  .benefit {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 24px;
+  }
+
+  .benefit__num {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e3f4ec;
+    color: var(--accent-dark);
+    font-weight: 700;
+  }
+
+  .benefit h3 {
+    margin-top: 14px;
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+
+  .benefit p {
+    margin-top: 8px;
+    color: var(--muted);
+  }
+
+  /* Pricing and signup */
+  .band {
+    background: #eef3ee;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .offer {
+    display: grid;
+    gap: 20px;
+  }
+
+  .plan,
+  .signup {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 24px;
+  }
+
+  .plan {
+    border-top: 5px solid var(--accent);
+  }
+
+  .price {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+
+  .price strong {
+    font-size: 3rem;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .plan__list {
+    margin-top: 18px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .plan__list li {
+    padding-left: 26px;
+    position: relative;
+  }
+
+  .plan__list li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.45em;
+    width: 12px;
+    height: 7px;
+    border-left: 2.5px solid var(--accent);
+    border-bottom: 2.5px solid var(--accent);
+    transform: rotate(-45deg);
+  }
+
+  .signup__hint {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+
+  form {
+    margin-top: 20px;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #9aa9a1;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px; /* below 16px iOS zooms the page on focus */
+  }
+
+  input[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+
+  .error {
+    min-height: 1.4em;
+    margin-top: 4px;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--error);
+  }
+
+  .success {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-radius: 10px;
+    background: #e3f4ec;
+    color: #0a4a36;
+    font-weight: 600;
+  }
+
+  .success:focus {
+    outline: none;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .footer {
+    padding-top: 28px;
+    padding-bottom: 36px;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 760px) {
+    .hero {
+      padding: 36px 0 96px;
+    }
+
+    .brand {
+      margin-bottom: 72px;
+    }
+
+    .section {
+      padding-top: 80px;
+      padding-bottom: 80px;
+    }
+
+    .benefits {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .offer {
+      grid-template-columns: 5fr 6fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .plan,
+    .signup {
+      padding: 36px 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+</style>
